@@ -9,7 +9,7 @@ export default function EmptyShortUrlsCard() {
         <Link2 className="size-8 text-muted-foreground" />
         <p className="font-medium">No short URLs yet</p>
         <p className="text-sm text-muted-foreground">
-          Create your first short URL and it will show up here.
+          Create your short URLs and they will show up here.
         </p>
       </CardContent>
     </Card>

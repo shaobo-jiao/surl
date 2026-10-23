@@ -23,7 +23,7 @@ export default function PaginationBar({
     displayPageNumbers = Array.from(Array(totalPages), (_, index) => index + 1)
   else if (page == 1)
     displayPageNumbers = [1, 2, 3];
-  else if (page == totalPages)
+  else if (page >= totalPages)
     displayPageNumbers = [totalPages - 2, totalPages - 1, totalPages];
   else
     displayPageNumbers = [page - 1, page, page + 1];
@@ -35,14 +35,17 @@ export default function PaginationBar({
     console.log("clicked previous, current page is ", page);
     // already the 1st page, do nothing
     if (page == 1) return;
-    await onPageChange(page - 1);
+    // page - 1, or last page if out of range
+    const newPage = Math.min(totalPages, page - 1);    
+    await onPageChange(newPage);
   }
 
   const handleNext = async () => {
     console.log("clicked next, current page is ", page);
-    // already the last page, do nothing
-    if (page == totalPages) return;
-    await onPageChange(page + 1);
+    // page + 1, or last page if out of range
+    const newPage = Math.min(totalPages, page + 1);
+    if (page == newPage) return;
+    await onPageChange(newPage);
   }
 
   const handlePageChange = async (newPage: number) => {
