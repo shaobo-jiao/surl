@@ -30,7 +30,7 @@ const CreateShortUrlFormDataScheme = z.object({
 type CreateShortUrlFormData = z.infer<typeof CreateShortUrlFormDataScheme>
 
 interface CreateShortUrlDialogProps {
-  onCreate: (shortUrl: ShortUrl) => void;
+  onCreate: (shortUrl: ShortUrl) => Promise<void>;
   className?: string
 }
 
@@ -55,10 +55,10 @@ export default function CreateShortUrlDialog({ onCreate, className }: CreateShor
     });
 
     if (createResult.success) {
-      onCreate(createResult.data);
       reset();
       setIsOpen(false);
       toast.success("Short URL has been created");
+      await onCreate(createResult.data);
     } else {
       const createError = createResult.error;
       setError("root.serverError", { type: "server", message: createError.detail })

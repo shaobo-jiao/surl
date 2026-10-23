@@ -44,20 +44,18 @@ export default function UrlsPage() {
   }, [fetchShortUrls]);
 
   // later to REVIEW create and delete to trigger re-fetch instead
-  const handleCreate = (created: ShortUrl) => {
-    setPagedShortUrls((previous) => ({
-      ...previous,
-      items: [created, ...previous.items],
-      totalCount: previous.totalCount + 1,
-    }));
+  const handleCreate = async (_: ShortUrl) => {
+    setIsLoading(true);
+    await fetchShortUrls(filters)
+      .then((paged) => { if (paged) setPagedShortUrls(paged); })
+      .finally(() => setIsLoading(false));
   };
 
-  const handleDelete = (toDelete: ShortUrl) => {
-    setPagedShortUrls((previous) => ({
-      ...previous,
-      items: previous.items.filter((existing) => existing.id !== toDelete.id),
-      totalCount: Math.max(0, previous.totalCount - 1),
-    }));
+  const handleDelete = async (_: ShortUrl) => {
+    setIsLoading(true);
+    await fetchShortUrls(filters)
+      .then((paged) => { if (paged) setPagedShortUrls(paged); })
+      .finally(() => setIsLoading(false));
   };
 
   const handleUpdate = (updated: ShortUrl) => {

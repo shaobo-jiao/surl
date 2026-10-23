@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 interface DeleteShortUrlButtonProps {
   shortUrl: ShortUrl;
-  onDelete: (shortUrl: ShortUrl) => void;
+  onDelete: (shortUrl: ShortUrl) => Promise<void>;
   // classes for the trigger button that are relevant to the parent, e.g. layout
   className?: string;
 }
@@ -29,10 +29,10 @@ export default function DeleteShortUrlButton({ shortUrl, onDelete, className }: 
         toast.error("Failed deleting short URL", { description: deleteResult.error.detail });
         return;
       }
-      // on success:
-      onDelete(shortUrl);
+      // on success: close and fetch latest urls in UrlsPage
       setIsOpen(false);
       toast.success("Short URL has been deleted");
+      await onDelete(shortUrl);
     } finally {
       setIsDeleting(false);
     }

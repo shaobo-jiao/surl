@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 interface ShortUrlCardProps {
   shortUrl: ShortUrl;
-  onDelete: (shortUrl: ShortUrl) => void;
+  onDelete: (shortUrl: ShortUrl) => Promise<void>;
   onUpdate: (shortUrl: ShortUrl) => void;
 }
 
