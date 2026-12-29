@@ -35,4 +35,10 @@ export class ShortUrlList {
       clickCount: 57,
     },
   ]);
+
+  protected deleteShortUrl(shortUrl: ShortUrl): void {
+    this.shortUrls.update((shortUrls) =>
+      shortUrls.filter((item) => item.id !== shortUrl.id),
+    );
+  }
 }

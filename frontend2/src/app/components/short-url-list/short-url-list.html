@@ -1,7 +1,16 @@
 <ul role="list" class="space-y-4">
   @for (shortUrl of shortUrls(); track shortUrl.id) {
     <li>
-      <app-short-url-card [shortUrl]="shortUrl" />
+      <app-short-url-card
+        [shortUrl]="shortUrl"
+        (deleteRequested)="deleteShortUrl($event)"
+      />
+    </li>
+  } @empty {
+    <li
+      class="rounded-xl border border-border bg-card px-6 pt-4 pb-6 text-center text-sm text-muted-foreground shadow-sm"
+    >
+      No item yet
     </li>
   }
 </ul>
