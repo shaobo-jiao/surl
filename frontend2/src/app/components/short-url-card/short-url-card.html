@@ -1,0 +1,37 @@
+@let url = shortUrl();
+
+<article class="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm">
+  <header>
+    <a
+      [href]="url.absoluteUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block rounded-sm font-mono text-sm font-medium break-all hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+    >
+      {{ url.absoluteUrl }}
+    </a>
+  </header>
+
+  <div class="mt-4">
+    <p class="text-xs font-medium text-muted-foreground">Original URL</p>
+    <a
+      [href]="url.originalUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-1 block rounded-sm text-sm break-all text-muted-foreground hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+    >
+      {{ url.originalUrl }}
+    </a>
+  </div>
+
+  <footer class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted-foreground">
+    <span class="tabular-nums">{{ url.clickCount | number }} clicks</span>
+    <span>
+      @if (url.expiresAt; as expiresAt) {
+        Expires {{ expiresAt | date: 'MMM d, y, h:mm a' }}
+      } @else {
+        Never expires
+      }
+    </span>
+  </footer>
+</article>

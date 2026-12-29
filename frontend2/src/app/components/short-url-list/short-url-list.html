@@ -1,0 +1,7 @@
+<ul role="list" class="space-y-4">
+  @for (shortUrl of shortUrls(); track shortUrl.id) {
+    <li>
+      <app-short-url-card [shortUrl]="shortUrl" />
+    </li>
+  }
+</ul>
