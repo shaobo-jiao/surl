@@ -1,16 +1,39 @@
-<ul role="list" class="space-y-4">
-  @for (shortUrl of shortUrls(); track shortUrl.id) {
-    <li>
-      <app-short-url-card
-        [shortUrl]="shortUrl"
-        (deleteRequested)="deleteShortUrl($event)"
-      />
-    </li>
-  } @empty {
-    <li
-      class="rounded-xl border border-border bg-card px-6 pt-4 pb-6 text-center text-sm text-muted-foreground shadow-sm"
+@if (shortUrls.isLoading()) {
+  <div
+    role="status"
+    class="rounded-xl border border-border bg-card px-6 pt-4 pb-6 text-center text-sm text-muted-foreground shadow-sm"
+  >
+    Loading short URLs...
+  </div>
+} @else if (shortUrls.error()) {
+  <div
+    role="alert"
+    class="rounded-xl border border-border bg-card px-6 pt-4 pb-6 text-center shadow-sm"
+  >
+    <p class="text-sm text-destructive">Could not load short URLs.</p>
+    <button
+      type="button"
+      (click)="shortUrls.reload()"
+      class="mt-3 inline-flex cursor-pointer items-center justify-center rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
     >
-      No item yet
-    </li>
-  }
-</ul>
+      Try again
+    </button>
+  </div>
+} @else if (shortUrls.hasValue()) {
+  <ul role="list" class="space-y-4">
+    @for (shortUrl of shortUrls.value().items; track shortUrl.id) {
+      <li>
+        <app-short-url-card
+          [shortUrl]="shortUrl"
+          (deleteRequested)="deleteShortUrl($event)"
+        />
+      </li>
+    } @empty {
+      <li
+        class="rounded-xl border border-border bg-card px-6 pt-4 pb-6 text-center text-sm text-muted-foreground shadow-sm"
+      >
+        No item yet
+      </li>
+    }
+  </ul>
+}

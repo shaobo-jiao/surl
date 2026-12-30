@@ -1,6 +1,6 @@
 export interface ShortUrl {
   id: string;
-  code: string;
+  shortUrlCode: string;
   absoluteUrl: string;
   originalUrl: string;
   expiresAt: Date | null;

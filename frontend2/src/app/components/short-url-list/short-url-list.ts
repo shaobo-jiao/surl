@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { ShortUrl } from '../../models/short-url';
+import { ShortUrlService } from '../../services/short-url';
 import { ShortUrlCard } from '../short-url-card/short-url-card';
 
 @Component({
@@ -9,36 +11,16 @@ import { ShortUrlCard } from '../short-url-card/short-url-card';
   templateUrl: './short-url-list.html',
 })
 export class ShortUrlList {
-  protected readonly shortUrls = signal<ShortUrl[]>([
-    {
-      id: '42',
-      code: 'ng-demo',
-      absoluteUrl: 'https://surl.example/ng-demo',
-      originalUrl: 'https://angular.dev/guide/components',
-      expiresAt: new Date('2027-06-30T12:00:00Z'),
-      clickCount: 1284,
-    },
-    {
-      id: '43',
-      code: 'angular',
-      absoluteUrl: 'https://surl.example/angular',
-      originalUrl: 'https://angular.dev',
-      expiresAt: null,
-      clickCount: 86,
-    },
-    {
-      id: '44',
-      code: 'surl',
-      absoluteUrl: 'https://surl.example/surl',
-      originalUrl: 'https://github.com/shaobo-jiao/surl',
-      expiresAt: new Date('2027-03-15T09:30:00Z'),
-      clickCount: 57,
-    },
-  ]);
+  private readonly shortUrlService = inject(ShortUrlService);
+
+  protected readonly shortUrls = rxResource({
+    stream: () => this.shortUrlService.queryShortUrls(),
+  });
 
   protected deleteShortUrl(shortUrl: ShortUrl): void {
-    this.shortUrls.update((shortUrls) =>
-      shortUrls.filter((item) => item.id !== shortUrl.id),
-    );
+    this.shortUrlService.deleteShortUrl(shortUrl.id).subscribe({
+      next: () => this.shortUrls.reload(),
+      error: (error) => console.error('Failed to delete short URL', error),
+    });
   }
 }
