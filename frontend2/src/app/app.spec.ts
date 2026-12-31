@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { API_BASE_URL } from './config/api-base-url';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: API_BASE_URL, useValue: '/api' }],
+      providers: [provideRouter([])],
     })
       .compileComponents();
   });

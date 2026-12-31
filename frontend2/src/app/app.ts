@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { ShortUrlList } from './components/short-url-list/short-url-list';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [ShortUrlList],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
 })
 export class App {}

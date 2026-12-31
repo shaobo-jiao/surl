@@ -1,0 +1,22 @@
+<header class="w-full border-b border-border">
+  <div
+    class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4"
+  >
+    <a
+      routerLink="/"
+      class="text-3xl font-black tracking-tight text-foreground"
+    >
+      SURL
+    </a>
+
+    <nav
+      aria-label="Main navigation"
+      class="flex flex-wrap items-center justify-end gap-1 text-muted-foreground"
+    >
+      <app-nav-link link="/" label="Home" [exact]="true" />
+      <app-nav-link link="/urls" label="URLs" />
+      <app-nav-link link="/register" label="Register" />
+      <app-nav-link link="/login" label="Login" />
+    </nav>
+  </div>
+</header>
