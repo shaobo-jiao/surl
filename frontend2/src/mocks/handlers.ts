@@ -1,6 +1,7 @@
 import { delay } from 'msw';
 import { http, HttpResponse } from 'msw/http';
 import { shortUrls } from './data/short-urls';
+import { authHandlers } from './handlers/auth';
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_PAGE_SIZE = 10;
@@ -13,6 +14,8 @@ function parsePositiveInteger(value: string | null, fallback: number): number {
 }
 
 export const handlers = [
+  ...authHandlers,
+
   http.get('/api/short-urls/', async ({ request }) => {
     await delay(300);
 
